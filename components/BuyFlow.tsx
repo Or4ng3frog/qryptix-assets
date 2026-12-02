@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useAccount, useChainId, usePublicClient, useSwitchChain, useWriteContract } from 'wagmi';
 import { parseUnits } from 'viem';
-import { PHASES, PRESALE, PURCHASE_ACKS } from '@/lib/config';
+import { PHASES, PRESALE, PURCHASE_ACKS, SITE } from '@/lib/config';
 import { ACTIVE_USDC, TREASURY, ACTIVE_CHAIN_ID, ACTIVE_CHAIN_LABEL, PURCHASE_READY } from '@/lib/chains';
 import { ERC20_ABI } from '@/lib/wagmi';
 import { ConnectButton } from './ConnectButton';
@@ -103,7 +103,7 @@ export function BuyFlow() {
         <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-red-500/10 text-red-400">
           <Icon name="lock" size={24} />
         </div>
-        <h3 className="font-serif font-medium text-lg text-ivory mb-2">PreSale opens soon</h3>
+        <h3 className="font-serif font-medium text-lg text-ivory mb-2">PreSale planned for {SITE.presaleTarget}</h3>
         <p className="text-sm text-ash">
           Direct purchases in USDC on Base will open once the sale is ready. No payments or allocations are being accepted now.
         </p>

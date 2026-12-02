@@ -1,7 +1,7 @@
 'use client';
 
 import { Stagger, StaggerItem, motion } from '@/components/motion';
-import { QuantumField } from '@/components/motion/QuantumField';
+import { LoopVideo } from '@/components/motion/LoopVideo';
 import { GlowCard } from '@/components/ui/GlowCard';
 import { SITE } from '@/lib/config';
 import { PURCHASE_READY } from '@/lib/chains';
@@ -19,17 +19,24 @@ export function Hero() {
     <section id="top" className="sel-gold relative pt-28 pb-20 sm:pt-36 sm:pb-28 overflow-hidden">
       {/* ── Background depth layers ── */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        {/* cinematic core loop — landscape on desktop (sits behind the purchase card), portrait on mobile */}
+        <LoopVideo
+          name="qtx-hero-core"
+          className="hidden lg:block absolute inset-0 h-full w-full object-cover object-right opacity-90"
+        />
+        <LoopVideo
+          name="qtx-hero-core-vertical"
+          className="lg:hidden absolute inset-x-0 top-0 h-[min(100svh,900px)] w-full object-cover object-center opacity-50"
+        />
+        {/* readability: keep the copy column calm */}
+        <div className="hidden lg:block absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/75 to-transparent" />
+        <div className="lg:hidden absolute inset-0 bg-gradient-to-b from-obsidian/70 via-obsidian/60 to-obsidian" />
+        {/* soft fade into the next section */}
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-obsidian" />
         {/* volumetric crown glow */}
         <div
-          className="absolute -top-24 left-1/2 -translate-x-1/2 h-[720px] w-[1200px] opacity-70"
+          className="absolute -top-24 left-1/2 -translate-x-1/2 h-[720px] w-[1200px] opacity-40"
           style={{ background: 'radial-gradient(ellipse at center, rgba(227,179,65,0.16), transparent 70%)' }}
-        />
-        {/* quantum data network — calmer on mobile */}
-        <QuantumField className="absolute inset-0 opacity-40 sm:opacity-[0.6]" />
-        {/* deep warm corner glow */}
-        <div
-          className="absolute bottom-[-12%] right-[4%] h-[440px] w-[440px] opacity-40"
-          style={{ background: 'radial-gradient(circle, rgba(154,111,36,0.18), transparent 70%)' }}
         />
       </div>
 
@@ -41,7 +48,7 @@ export function Hero() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold opacity-60" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-gold" />
             </span>
-            {PURCHASE_READY ? 'Phase 1 purchase open' : 'PreSale opens soon'} · TGE target {SITE.tgeTarget}
+            {PURCHASE_READY ? 'Phase 1 purchase open' : `PreSale target ${SITE.presaleTarget}`} · TGE target {SITE.tgeTarget}
           </StaggerItem>
 
           <StaggerItem>

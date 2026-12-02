@@ -1,4 +1,4 @@
-import { PHASES, PRESALE } from '@/lib/config';
+import { PHASES, PRESALE, SITE } from '@/lib/config';
 import { PURCHASE_READY, ACTIVE_CHAIN_LABEL } from '@/lib/chains';
 import { Icon } from '../Icon';
 
@@ -27,7 +27,7 @@ export function PurchaseWidget() {
       <a href="/buy" className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gold-gradient py-3.5 font-grotesk font-semibold text-obsidian">
         {PURCHASE_READY ? 'Buy QTX' : 'View purchase details'} <Icon name="arrow" size={17} />
       </a>
-      <p className="text-[11px] text-taupe text-center mt-3">{PURCHASE_READY ? `USDC on ${ACTIVE_CHAIN_LABEL} · tokens claimable at TGE` : 'PreSale opens soon · no payment accepted yet'}</p>
+      <p className="text-[11px] text-taupe text-center mt-3">{PURCHASE_READY ? `USDC on ${ACTIVE_CHAIN_LABEL} · tokens claimable at TGE` : `PreSale target ${SITE.presaleTarget} · no payment accepted yet`}</p>
     </div>
   );
 }

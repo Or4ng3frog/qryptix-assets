@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { BuyFlow } from '@/components/BuyFlow';
-import { PHASES, PRESALE } from '@/lib/config';
+import { PHASES, PRESALE, SITE } from '@/lib/config';
 import { PURCHASE_READY } from '@/lib/chains';
 import { Icon } from '@/components/Icon';
 import { Logo } from '@/components/Logo';
@@ -48,7 +48,7 @@ export default function BuyPage() {
             {!PURCHASE_READY && (
               <div className="rounded-2xl border border-amber-400/20 bg-amber-400/[0.05] p-5">
                 <div className="flex items-center gap-2 text-amber-300 font-grotesk font-medium text-sm mb-1.5">
-                  <Icon name="alert" size={16} /> PreSale opens soon
+                  <Icon name="alert" size={16} /> PreSale target {SITE.presaleTarget}
                 </div>
                 <p className="text-sm text-amber-200/70 leading-relaxed">
                   The direct purchase flow is not yet active. No payments or allocations are accepted.
