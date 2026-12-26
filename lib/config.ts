@@ -8,6 +8,8 @@ export const FEATURES = {
   // + entity finalized + multisig treasury live + testnet purchase verified.
   // Defaults to false when the env var is unset.
   BUY_FLOW_ENABLED: process.env.NEXT_PUBLIC_BUY_FLOW_ENABLED === 'true',
+  // Opens the email waitlist. Also needs the BREVO_* server variables.
+  WAITLIST_ENABLED: process.env.NEXT_PUBLIC_WAITLIST_ENABLED === 'true',
   // Show the bonus campaign (set real end date when ready)
   BONUS_CAMPAIGN_ENABLED: false,
 } as const;
@@ -28,7 +30,7 @@ export const SITE = {
   ticker: 'QTX',
   tagline: 'A practical multi-utility token on Base.',
   description:
-    'QTX is a planned ERC-20 token on Base with a proposed hardware rewards layer, fixed 1B supply and a published vesting plan. Built by a solo founder.',
+    'QTX is a planned ERC-20 token on Base for cosmetic items in games, starting with Galactic Idle Saga, plus a proposed hardware rewards layer. Built by a solo founder.',
   domain: 'qryptix.io',
   email: 'dennis@qryptix.io',
   // TODO: replace with real verified contract address
@@ -67,6 +69,29 @@ export const OPERATOR = {
   country: 'Deutschland',
   phone: '+49 151 50775565',
   email: 'info@klahn-consulting.de',
+} as const;
+
+// Email list only. Never promise tokens, prices or allocations here.
+export const WAITLIST = {
+  opens: '1 January 2027',
+  intro: 'Get an email when there is something real to see, from the first game integration to the launch requirements.',
+  points: ['Progress on QTX in Galactic Idle Saga', 'Entity, contract and audit milestones', 'No payment and no wallet needed'],
+  note: 'Joining is free and gives no right to tokens, prices or an allocation.',
+} as const;
+
+// Planned gaming utility. Nothing here is live; keep the wording conditional.
+export const GAMING = {
+  gameName: 'Galactic Idle Saga',
+  gameUrl: 'https://galacticidlesaga.com',
+  intro: 'QTX is planned as a way to unlock cosmetic items in games. The first one would be Galactic Idle Saga, a sci-fi idle RPG by the same founder.',
+  steps: [
+    { icon: 'lock', title: 'Connect your wallet', desc: 'Players would link a wallet to their game account on the Qryptix website, outside the game itself.' },
+    { icon: 'gamepad', title: 'Choose an item', desc: 'The web store would show items for each connected game, with the price in QTX.' },
+    { icon: 'check', title: 'Use it in the game', desc: 'Once the payment is verified, the item would appear in the game account.' },
+  ],
+  unlocks: ['Hero skins and colony designs', 'Founder titles and profile frames', 'The season pass, with cosmetic rewards'],
+  limits: ['No combat power for sale', 'Echoes stay earnable through play only', 'Items cannot be exchanged back for QTX or money'],
+  status: 'This is a plan. The game is in development, the store does not exist yet and nothing can be bought with QTX today.',
 } as const;
 
 export type Phase = {
@@ -120,7 +145,7 @@ export const WHY_FEATURES: Feature[] = [
   { icon: 'gauge', title: 'Capped Emissions', desc: 'Degressive reward schedule with quarterly caps. Designed to prevent runaway inflation and protect long-term holders.' },
   { icon: 'lock', title: 'Planned LP Lock', desc: 'Initial liquidity is intended to be locked for 12 months at TGE. Team vesting is planned over 36 months after a 12-month cliff.' },
   { icon: 'shield', title: 'Planned Multisig', desc: 'A multisig treasury is required before purchases open. Quarterly transparency reports are planned.' },
-  { icon: 'boxes', title: 'EVM Compatible', desc: 'Standard ERC-20 on Base. Works with MetaMask, Coinbase Wallet, and the broader Ethereum ecosystem.' },
+  { icon: 'gamepad', title: 'Planned Game Store', desc: 'QTX is intended to unlock cosmetic items in games, starting with Galactic Idle Saga. The store is not live yet.' },
 ];
 
 export type Miner = {
@@ -170,6 +195,7 @@ export const ROADMAP: RoadmapItem[] = [
   { period: 'Q3 2025', status: 'done', title: 'Website v1 launched', items: ['Initial Qryptix website published'] },
   { period: 'Current work', status: 'now', title: 'Direct Purchase Preparation · Operating Entity', items: ['USDC direct purchase flow built, currently disabled', 'Operating entity, jurisdiction and EU regulatory path (MiCA) to be finalised', 'Audit and independent review still required', 'Whitepaper v1.3 published; updated release copy in review'] },
   { period: 'Q1–Q2 2027 · target', status: 'planned', title: 'Entity · Contract · Audit · Multisig', items: ['Operating entity and regulatory path finalised', 'Token contract completed; verified address and independent audit report published', 'Treasury configured as multisig', 'Claim and vesting mechanism tested'] },
+  { period: 'During 2027 · no date yet', status: 'planned', title: 'First Game Integration', items: ['Player accounts and item store tested with a regular in-game currency first', 'Cosmetic items for Galactic Idle Saga, delivered through the web store', 'QTX payments only after contract, audit and legal review'] },
   { period: 'Q3 2027 · target', status: 'planned', title: 'Direct PreSale Opens', items: ['Only after entity, audit, multisig and legal requirements are complete', 'Final PreSale Terms, Refund Policy and required disclosures published beforehand', 'Direct purchase with USDC on Base · claim at TGE'] },
   { period: 'Q4 2027 · target', status: 'planned', title: 'TGE & Initial DEX Listing', items: ['Only after PreSale completion and claim readiness', 'TGE and claim portal launch', 'Initial DEX listing on Base · planned LP lock of 12 months', 'Planned vesting: 10% at TGE, 90% over 8 months'] },
   { period: 'After TGE · no date yet', status: 'planned', title: 'Hardware Prototype & Batch #1', items: ['Miner prototype must be validated before any manufacturing commitment', 'A shipping date will only be published after validation, production planning and required approvals', 'Firmware, device management and support ready before dispatch'] },
@@ -181,6 +207,8 @@ export type FaqItem = { q: string; a: string };
 
 export const FAQS: FaqItem[] = [
   { q: 'Can I buy QTX today?', a: 'Not yet. Qryptix will use direct purchases with USDC on Base. The purchase flow remains disabled until the audit, operating entity, treasury and legal requirements are complete. No payment or allocation is accepted before then.' },
+  { q: 'What would I use QTX for?', a: 'The planned use is unlocking cosmetic items in games, starting with Galactic Idle Saga. Neither the item store nor the game integration is live yet. QTX would not buy combat power, and items could not be exchanged back for QTX or money.' },
+  { q: 'What do I get for joining the waitlist?', a: 'Email updates, nothing else. Joining is free and does not reserve tokens, a price or an allocation. You confirm by email and can unsubscribe at any time.' },
   { q: 'Who is behind Qryptix?', a: 'Dennis Klahn, independent developer based in Germany. Qryptix is currently a solo-founder project; the final operating entity and jurisdiction have not been published. LinkedIn and GitHub are linked in the Founder section.' },
   { q: 'Is the smart contract audited?', a: 'No independent audit report is linked here. Purchases will remain disabled until an independent audit has been completed, findings addressed and the report published.' },
   { q: 'How will I buy QTX?', a: 'When purchases open, connect a self-custody wallet on Base, enter your USDC amount, review the terms and approve the transfer. The server checks the confirmed on-chain payment before recording QTX in your dashboard. Claim begins at TGE.' },
@@ -263,6 +291,7 @@ export const RISKS = [
   'No guarantee of liquidity',
   'No guaranteed rewards',
   'The hardware / reward layer is planned but not guaranteed',
+  'The game store and game integrations are planned but not guaranteed',
   'Regulatory restrictions may apply depending on your country',
   'You are solely responsible for determining whether you may participate',
 ] as const;

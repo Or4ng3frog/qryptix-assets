@@ -6,6 +6,7 @@ import { GlowCard } from '@/components/ui/GlowCard';
 import { SITE } from '@/lib/config';
 import { PURCHASE_READY } from '@/lib/chains';
 import { PurchaseWidget } from './PurchaseWidget';
+import { WaitlistForm } from './WaitlistForm';
 import { Icon } from '../Icon';
 
 const STATS = [
@@ -61,9 +62,8 @@ export function Hero() {
 
           <StaggerItem>
             <p className="font-grotesk text-lg text-ash max-w-lg mb-9 leading-relaxed">
-              QTX is planned as a multi-utility token on Base with a proposed hardware rewards layer.
-              Planned fixed 1B supply, a published vesting schedule and a proposed 12-month LP lock at TGE —
-              built and operated by a single doxxed founder.
+              QTX is planned as a token on Base that unlocks cosmetic items in games, starting with Galactic
+              Idle Saga. A hardware rewards layer is proposed alongside it. Built and operated by one named founder.
             </p>
           </StaggerItem>
 
@@ -87,10 +87,10 @@ export function Hero() {
           <StaggerItem>
             <div className="flex flex-wrap gap-3">
               <a
-                href="/buy"
+                href={PURCHASE_READY ? '/buy' : '#games'}
                 className="group relative inline-flex items-center gap-2 rounded-full bg-gold-gradient px-7 py-3.5 font-grotesk font-semibold text-obsidian transition-[filter,box-shadow] duration-300 hover:brightness-105 hover:shadow-[0_12px_44px_-10px_rgba(227,179,65,0.6)] cursor-pointer"
               >
-                {PURCHASE_READY ? 'Buy QTX' : 'View purchase details'}
+                {PURCHASE_READY ? 'Buy QTX' : 'See the gaming plan'}
                 <Icon name="arrow" size={18} className="transition-transform group-hover:translate-x-0.5" />
               </a>
               <a
@@ -99,12 +99,6 @@ export function Hero() {
               >
                 <Icon name="doc" size={18} />
                 Read Whitepaper
-              </a>
-              <a
-                href="/dashboard"
-                className="inline-flex items-center gap-2 rounded-full border border-gold/25 px-7 py-3.5 font-grotesk font-medium text-ivory transition-colors duration-300 hover:border-gold/60 hover:bg-gold/5 cursor-pointer"
-              >
-                View Dashboard Preview
               </a>
             </div>
           </StaggerItem>
@@ -122,7 +116,7 @@ export function Hero() {
             className="pointer-events-none absolute -inset-8 -z-10 rounded-[3rem] opacity-70"
             style={{ background: 'radial-gradient(circle at 50% 38%, rgba(227,179,65,0.18), transparent 70%)' }}
           />
-          <PurchaseWidget />
+          {PURCHASE_READY ? <PurchaseWidget /> : <WaitlistForm />}
         </motion.div>
       </div>
     </section>

@@ -6,10 +6,10 @@ import { PURCHASE_READY } from '@/lib/chains';
 import { Logo } from './Logo';
 
 const NAV = [
+  { label: 'Gaming', href: '#games' },
   { label: 'PreSale', href: '#presale' },
   { label: 'Tokenomics', href: '#tokenomics' },
   { label: 'Roadmap', href: '#roadmap' },
-  { label: 'Refund', href: '#refund' },
   { label: 'Community', href: '#community' },
 ];
 
@@ -59,10 +59,10 @@ export function Navbar() {
             Dashboard
           </a>
           <a
-            href="/buy"
+            href={PURCHASE_READY ? '/buy' : '#waitlist'}
             className="relative inline-flex items-center gap-2 rounded-full bg-gold-gradient px-4 py-2 sm:px-5 sm:py-2.5 text-sm font-grotesk font-semibold text-obsidian transition-[filter,box-shadow] duration-300 hover:brightness-105 hover:shadow-[0_8px_30px_-8px_rgba(227,179,65,0.55)] cursor-pointer"
           >
-            {PURCHASE_READY ? 'Buy QTX' : 'PreSale details'}
+            {PURCHASE_READY ? 'Buy QTX' : 'Join waitlist'}
           </a>
         </div>
       </div>

@@ -195,7 +195,14 @@ export default function WhitepaperPage() {
             a concept stage in this document; no preorders are accepted here, and published specifications are explicitly
             indicative until validated against working prototypes.
           </P>
-          <H3>3.3 Transparency over momentum</H3>
+          <H3>3.3 Proposed use in games</H3>
+          <P>
+            QTX is proposed as a way to unlock cosmetic items in games through a separate web store, starting with
+            Galactic Idle Saga, a game in development by the same founder. After a verified payment, the item would be
+            delivered to the player&apos;s account. QTX would not buy combat power, and items could not be exchanged back
+            for QTX or money. Neither the store nor the integration exists today, and demand is not assured.
+          </P>
+          <H3>3.4 Transparency over momentum</H3>
           <P>
             Where most presales optimise for fast capital intake, Qryptix is structured to optimise for participant
             safety. No payment is taken before the purchase flow opens, and activation is

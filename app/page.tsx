@@ -2,6 +2,7 @@ import { Navbar } from '@/components/Navbar';
 import { Hero } from '@/components/sections/Hero';
 import { TrustStrip } from '@/components/sections/TrustStrip';
 import { PresaleSection } from '@/components/sections/PresaleSection';
+import { GameUtility } from '@/components/sections/GameUtility';
 import { Features } from '@/components/sections/Features';
 import { NetworkSection } from '@/components/sections/NetworkSection';
 import { Tokenomics } from '@/components/sections/Tokenomics';
@@ -20,6 +21,7 @@ export default function Home() {
       <main>
         <Hero />
         <TrustStrip />
+        <GameUtility />
         <PresaleSection />
         <Features />
         <NetworkSection />
