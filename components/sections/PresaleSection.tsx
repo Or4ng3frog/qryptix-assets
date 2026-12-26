@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { PHASES, PRESALE } from '@/lib/config';
+import { PHASES, PRESALE, SITE } from '@/lib/config';
 import { PURCHASE_READY, ACTIVE_CHAIN_LABEL } from '@/lib/chains';
 import { SectionHeading } from './SectionHeading';
 import { Reveal } from '@/components/motion';
@@ -122,7 +122,7 @@ export function PresaleSection() {
               <span className="relative inline-flex h-2 w-2 rounded-full bg-gold" />
             </span>
             <span className="text-sm text-ash">
-              {PURCHASE_READY ? `Direct purchase open · USDC on ${ACTIVE_CHAIN_LABEL}` : 'PreSale opens soon · no payment or allocation accepted yet'}
+              {PURCHASE_READY ? `Direct purchase open · USDC on ${ACTIVE_CHAIN_LABEL}` : `PreSale target ${SITE.presaleTarget} · no payment or allocation accepted yet`}
             </span>
           </div>
 

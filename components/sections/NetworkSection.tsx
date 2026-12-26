@@ -1,48 +1,28 @@
 'use client';
 
-import Image from 'next/image';
-import { motion, useReducedMotion } from 'framer-motion';
 import { DEPIN } from '@/lib/config';
 import { SectionHeading } from './SectionHeading';
 import { Reveal, Stagger, StaggerItem } from '@/components/motion';
 import { GlowCard } from '@/components/ui/GlowCard';
 import { Icon } from '../Icon';
-import proofNetwork from '@/public/assets/proof-network.webp';
+import { LoopVideo } from '@/components/motion/LoopVideo';
 
 // The reward path as real UI text — mirrors the left→right progression in the visual.
 const CHAIN = ['Physical work', 'Signal', 'Verification', 'Network', 'Recorded state'];
 
 /**
- * Cinematic system visual: a physical node emits a signal that passes a
- * verification gate, fans out, and lands in a ledger grid. A single native
- * gold pulse travels the etched trace — light as information, not decoration.
+ * Cinematic system visual: a gold signal travels a filament, is checked by a
+ * glass verification gate and is recorded in a ledger stack — light as
+ * information, not decoration. Seamless 8 s loop; poster-only for reduced motion.
  */
 function ProofChainVisual() {
-  const reduce = useReducedMotion();
   return (
     <div className="relative overflow-hidden rounded-[2rem] glass-luxe">
-      <Image
-        src={proofNetwork}
-        alt="System concept: a machined hardware node sends a gold signal trace through a verification gate that fans out into a recessed ledger grid"
-        className="w-full h-auto"
-        sizes="(min-width: 1280px) 1216px, 100vw"
-        placeholder="blur"
+      <LoopVideo
+        name="qtx-proof-chain"
+        label="System concept: a gold signal passes a glass verification gate and is recorded in a ledger stack"
+        className="block aspect-video w-full object-cover"
       />
-      {/* Travelling pulse along the main trace (mapped to the image's light path) */}
-      {!reduce && (
-        <motion.span
-          aria-hidden
-          className="absolute h-[3px] w-10 rounded-full"
-          style={{
-            top: '67.4%',
-            background: 'linear-gradient(90deg, transparent, rgba(244,216,138,0.9))',
-            boxShadow: '0 0 12px 2px rgba(227,179,65,0.55)',
-          }}
-          initial={{ left: '21%', opacity: 0 }}
-          animate={{ left: ['21%', '57%'], opacity: [0, 0.9, 0.9, 0] }}
-          transition={{ duration: 4.5, repeat: Infinity, repeatDelay: 2.5, ease: 'linear' }}
-        />
-      )}
     </div>
   );
 }
