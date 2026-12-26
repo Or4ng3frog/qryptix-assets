@@ -57,6 +57,18 @@ export const FOUNDER = {
   bio: `Independent developer and entrepreneur with 10+ years across e-commerce, algorithmic trading, and content publishing. Builder of multiple production projects — a Next.js commerce platform, an MQL5 algorithmic trading system, and a financial content platform. Qryptix is operated as a solo project: no fake team, no inflated org chart. The face on this page is the person you can hold accountable.`,
 } as const;
 
+// Provider identification for the Impressum (same details as klahn-consulting.de).
+// Replace once a separate operating entity runs Qryptix.
+export const OPERATOR = {
+  name: 'Dennis Klahn',
+  business: 'Klahn Consulting',
+  street: 'Theresenstraße 36',
+  city: '28203 Bremen',
+  country: 'Deutschland',
+  phone: '+49 151 50775565',
+  email: 'info@klahn-consulting.de',
+} as const;
+
 export type Phase = {
   id: string;
   price: number;

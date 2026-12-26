@@ -5,11 +5,13 @@ export function LegalLayout({
   title,
   updated,
   intro,
+  draft = true,
   children,
 }: {
   title: string;
   updated: string;
   intro?: string;
+  draft?: boolean;
   children: React.ReactNode;
 }) {
   return (
@@ -28,13 +30,13 @@ export function LegalLayout({
 
       <div className="mx-auto max-w-3xl px-6 py-16 pb-32">
         {/* Draft notice */}
-        <div className="mb-10 rounded-xl border border-amber-400/20 bg-amber-400/[0.04] px-5 py-4">
+        {draft && <div className="mb-10 rounded-xl border border-amber-400/20 bg-amber-400/[0.04] px-5 py-4">
           <p className="text-sm text-amber-200/80 leading-relaxed">
             <strong className="text-amber-300">Draft — pending legal review.</strong> This document is a working
             draft prepared as a solid starting point. It has not yet been reviewed by a qualified lawyer and must
             be finalized by legal counsel before {SITE.name} accepts any funds.
           </p>
-        </div>
+        </div>}
 
         <div className="text-xs font-grotesk font-semibold uppercase tracking-eyebrow text-gold mb-3">Legal</div>
         <h1 className="font-serif font-semibold text-4xl md:text-5xl text-ivory mb-3">{title}</h1>
@@ -49,6 +51,7 @@ export function LegalLayout({
           <a href="/risk-disclosure" className="text-ash hover:text-ivory transition-colors cursor-pointer">Risk Disclosure</a>
           <a href="/privacy" className="text-ash hover:text-ivory transition-colors cursor-pointer">Privacy Policy</a>
           <a href="/presale-terms" className="text-ash hover:text-ivory transition-colors cursor-pointer">PreSale Terms</a>
+          <a href="/impressum" className="text-ash hover:text-ivory transition-colors cursor-pointer">Impressum</a>
         </div>
       </div>
     </div>

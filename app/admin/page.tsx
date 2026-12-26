@@ -17,7 +17,7 @@ export default async function AdminPage() {
   let preview = !SUPABASE_CONFIGURED;
 
   if (SUPABASE_CONFIGURED) {
-    const supabase = createClient();
+    const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
     const { data: profile } = await supabase.from('profiles').select('is_admin').eq('id', user?.id ?? '').single();
     allowed = !!profile?.is_admin;

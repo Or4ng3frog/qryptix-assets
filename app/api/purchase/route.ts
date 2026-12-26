@@ -1,13 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getAddress, isAddress } from 'viem';
 import { createClient, createServiceClient } from '@/lib/supabase/server';
-import { ONCHAIN, getTreasury, verifyUsdcPayment } from '@/lib/server/onchain';
+import { purchaseClaimMessage } from '@/lib/purchase-message';
+import { ONCHAIN, getTreasury, verifyUsdcPayment, verifyWalletSignature } from '@/lib/server/onchain';
 import { PURCHASE_PARAMS } from '@/lib/config';
 
 // ============================================================
 //  Verified purchase endpoint.
 //
-//  The client submits ONLY { tx_hash, wallet_address, email }. Everything
+//  The client submits ONLY { tx_hash, wallet_address, email, signature }. Everything
 //  financial (amount, USD value, QTX) is derived from the on-chain USDC
 //  transfer — never from the client. A record is created only after the
 //  transaction is verified server-side.
@@ -59,12 +60,20 @@ export async function POST(req: NextRequest) {
 
   const email = String(body.email ?? '').trim().toLowerCase();
   const walletRaw = String(body.wallet_address ?? '').trim();
-  const txHash = String(body.tx_hash ?? '').trim();
+  const txHash = String(body.tx_hash ?? '').trim().toLowerCase();
+  const signature = String(body.signature ?? '').trim();
 
   if (!EMAIL_RE.test(email)) return fail('A valid email is required.', 400);
   if (!isAddress(walletRaw)) return fail('A valid wallet address is required.', 400);
   if (!TXHASH_RE.test(txHash)) return fail('A valid transaction hash is required.', 400);
+  if (!/^0x([a-fA-F0-9]{2})+$/.test(signature)) return fail('A wallet signature is required.', 400);
   const wallet = getAddress(walletRaw);
+
+  // ---- The paying wallet must confirm the email this purchase is linked to ----
+  const message = purchaseClaimMessage({ txHash, wallet, email, chainId: ONCHAIN.chainId });
+  if (!(await verifyWalletSignature(wallet, message, signature as `0x${string}`))) {
+    return fail('The wallet signature does not match this transaction and email.', 401);
+  }
 
   const svc = createServiceClient();
 
@@ -117,7 +126,7 @@ export async function POST(req: NextRequest) {
   // ---- Attach a user_id if the buyer is signed in (optional) ----
   let userId: string | null = null;
   try {
-    const sb = createClient();
+    const sb = await createClient();
     const { data } = await sb.auth.getUser();
     userId = data.user?.id ?? null;
   } catch {

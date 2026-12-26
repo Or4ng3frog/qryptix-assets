@@ -13,6 +13,7 @@ import {
   isAddress,
   zeroAddress,
   parseEventLogs,
+  verifyMessage,
   type Address,
 } from 'viem';
 import { base, baseSepolia } from 'viem/chains';
@@ -69,6 +70,21 @@ const TRANSFER_EVENT = [
     ],
   },
 ] as const;
+
+/** True when `wallet` (EOA or smart wallet) signed `message`. */
+export async function verifyWalletSignature(wallet: Address, message: string, signature: `0x${string}`) {
+  try {
+    // Normal wallets can be checked offline; smart wallets need the chain.
+    if (await verifyMessage({ address: wallet, message, signature })) return true;
+  } catch {
+    /* not a plain ECDSA signature: fall through to the on-chain check */
+  }
+  try {
+    return await publicClient.verifyMessage({ address: wallet, message, signature });
+  } catch {
+    return false;
+  }
+}
 
 export type VerifyResult =
   | { ok: true; amountUnits: bigint; from: Address; to: Address; chainId: number; token: Address }

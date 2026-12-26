@@ -10,9 +10,10 @@ purchase has been verified end-to-end.
 1. Buyer connects wallet, enters email + amount, sees QTX (display only).
 2. Client enforces the active network (`switchChain` if wrong) and sends a
    **USDC `transfer` to the treasury** on the active chain.
-3. Client posts only `{ tx_hash, wallet_address, email }` to `/api/purchase`.
+3. Client posts only `{ tx_hash, wallet_address, email, signature }` to `/api/purchase`.
 4. Server **never trusts the client**: it re-derives everything from chain.
    - flag on? service-role present? treasury valid? → else reject
+   - paying wallet signed the tx hash + email (`lib/purchase-message.ts`)
    - `tx_hash` not seen before (DB unique index + pre-check)
    - viem fetches the receipt on the active chain and verifies:
      status `success`, correct chain, **correct USDC contract**, recipient ==
@@ -61,6 +62,9 @@ makes `user_id` nullable, adds a **unique index on `tx_hash`**, indexes for caps
 an `updated_at` trigger, and replaces the purchases SELECT policy so a signed-in user can
 read purchases matching their email. **RLS stays enabled.** Inserts are server-only
 (service role) after verification — there is no client insert policy for the verified flow.
+
+Then run `0003_security_hardening.sql`. It is **required**: without it users can make
+themselves admin and insert confirmed purchases.
 
 ## Local test steps (preview / no funds)
 

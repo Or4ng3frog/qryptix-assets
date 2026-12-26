@@ -4,12 +4,13 @@ import { useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { SUPABASE_CONFIGURED } from '@/lib/data';
+import { safeRedirect } from '@/lib/safe-redirect';
 import { Icon } from '@/components/Icon';
 import { Logo } from '@/components/Logo';
 
 function LoginInner() {
   const params = useSearchParams();
-  const redirect = params.get('redirect') ?? '/dashboard';
+  const redirect = safeRedirect(params.get('redirect'));
 
   const [mode, setMode] = useState<'magic' | 'password'>('magic');
   const [isSignup, setIsSignup] = useState(false);
@@ -33,7 +34,7 @@ function LoginInner() {
       const supabase = createClient();
       const { error } = await supabase.auth.signInWithOtp({
         email,
-        options: { emailRedirectTo: `${window.location.origin}/auth/callback?redirect=${redirect}` },
+        options: { emailRedirectTo: `${window.location.origin}/auth/callback?redirect=${encodeURIComponent(redirect)}` },
       });
       if (error) throw error;
       setMsg('Check your email for the magic link.');
@@ -58,7 +59,7 @@ function LoginInner() {
         const { error } = await supabase.auth.signUp({
           email,
           password,
-          options: { emailRedirectTo: `${window.location.origin}/auth/callback?redirect=${redirect}` },
+          options: { emailRedirectTo: `${window.location.origin}/auth/callback?redirect=${encodeURIComponent(redirect)}` },
         });
         if (error) throw error;
         setMsg('Account created. Check your email to confirm, then sign in.');

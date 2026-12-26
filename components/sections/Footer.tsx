@@ -68,7 +68,7 @@ export function Footer() {
           {[
             { h: 'Project', links: [['PreSale', '#presale'], ['Tokenomics', '#tokenomics'], ['Roadmap', '#roadmap'], ['Whitepaper', '/whitepaper']] },
             { h: 'Participate', links: [['Dashboard', '/dashboard'], ['Refund Policy', '/refund-policy'], ['Community', '#community'], CONTRACT_PUBLISHED ? ['Basescan Contract', SITE.basescanUrl] : ['Contract — published after audit', '/whitepaper']] },
-            { h: 'Legal', links: [['Terms of Use', '/terms'], ['PreSale Terms', '/presale-terms'], ['Privacy Policy', '/privacy'], ['Risk Disclosure', '/risk-disclosure']] },
+            { h: 'Legal', links: [['Terms of Use', '/terms'], ['PreSale Terms', '/presale-terms'], ['Privacy Policy', '/privacy'], ['Risk Disclosure', '/risk-disclosure'], ['Impressum', '/impressum']] },
           ].map((col) => (
             <div key={col.h}>
               <h4 className="text-xs font-grotesk uppercase tracking-eyebrow text-taupe mb-4">{col.h}</h4>
