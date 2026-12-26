@@ -46,9 +46,14 @@ export function GameUtility() {
 
       <div className="mt-8 flex flex-col items-center gap-5 text-center">
         <p className="max-w-2xl text-sm leading-relaxed text-taupe">{GAMING.status}</p>
+        <div className="flex flex-wrap justify-center gap-3">
+        <a href="/store" className="inline-flex items-center gap-2 rounded-full bg-gold-gradient px-6 py-3 font-grotesk text-sm font-semibold text-obsidian transition-[filter] hover:brightness-105">
+          Try the demo store <Icon name="arrow" size={15} />
+        </a>
         <a href={GAMING.gameUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-gold/25 px-6 py-3 font-grotesk text-sm font-medium text-ivory transition-colors hover:border-gold/60 hover:bg-gold/5">
           Visit {GAMING.gameName} <Icon name="external" size={15} />
         </a>
+        </div>
       </div>
     </section>
   );
