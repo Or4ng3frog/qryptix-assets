@@ -19,6 +19,7 @@ This document describes the current feature branch. See [docs/PURCHASE-FLOW.md](
 | `/buy` | Closed unless all purchase gates are enabled |
 | `/dashboard`, `/dashboard/transactions`, `/dashboard/vesting`, `/dashboard/wallet`, `/dashboard/refund` | Authenticated buyer views with empty preview when Supabase is absent |
 | `/admin` | Requires a configured Supabase admin profile |
+| `/api/waitlist` | Email updates with double opt-in through Brevo; closed unless `NEXT_PUBLIC_WAITLIST_ENABLED=true` |
 | `/api/purchase` | Server verifies USDC transfer before recording |
 | `/api/refund` | Authenticated confirmed buyer may submit a request for review |
 | `/api/admin` | Authenticated admin updates purchase or refund status |
