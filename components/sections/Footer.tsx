@@ -66,8 +66,8 @@ export function Footer() {
           </div>
 
           {[
-            { h: 'Project', links: [['PreSale', '#presale'], ['Tokenomics', '#tokenomics'], ['Roadmap', '#roadmap'], ['Whitepaper', '/whitepaper']] },
-            { h: 'Participate', links: [['Dashboard', '/dashboard'], ['Refund Policy', '/refund-policy'], ['Community', '#community'], CONTRACT_PUBLISHED ? ['Basescan Contract', SITE.basescanUrl] : ['Contract — published after audit', '/whitepaper']] },
+            { h: 'Project', links: [['PreSale', '/#presale'], ['Tokenomics', '/#tokenomics'], ['Roadmap', '/#roadmap'], ['Store demo', '/store'], ['Whitepaper', '/whitepaper']] },
+            { h: 'Participate', links: [['Dashboard', '/dashboard'], ['Refund Policy', '/refund-policy'], ['Community', '/#community'], CONTRACT_PUBLISHED ? ['Basescan Contract', SITE.basescanUrl] : ['Contract — published after audit', '/whitepaper']] },
             { h: 'Legal', links: [['Terms of Use', '/terms'], ['PreSale Terms', '/presale-terms'], ['Privacy Policy', '/privacy'], ['Risk Disclosure', '/risk-disclosure'], ['Impressum', '/impressum']] },
           ].map((col) => (
             <div key={col.h}>

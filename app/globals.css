@@ -149,3 +149,9 @@ textarea:focus-visible,
     scroll-behavior: auto !important;
   }
 }
+
+/* Store demo: short fade when a picked item changes on the stage */
+@media (prefers-reduced-motion: no-preference) {
+  .store-fade { animation: storeFade 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+}
+@keyframes storeFade { from { opacity: 0; } to { opacity: 1; } }

@@ -91,7 +91,7 @@ export const GAMING = {
   ],
   unlocks: ['Hero skins and colony designs', 'Founder titles and profile frames', 'The season pass, with cosmetic rewards'],
   limits: ['No combat power for sale', 'Echoes stay earnable through play only', 'Items cannot be exchanged back for QTX or money'],
-  status: 'This is a plan. The game is in development, the store does not exist yet and nothing can be bought with QTX today.',
+  status: 'This is a plan. The game is in development, the store is a demo and nothing can be bought with QTX today.',
 } as const;
 
 export type Phase = {
