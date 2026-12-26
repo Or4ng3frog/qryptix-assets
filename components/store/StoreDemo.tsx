@@ -63,7 +63,7 @@ export function StoreDemo() {
             </p>
           </div>
 
-          <div role="tablist" aria-label="Item type" className="mt-1 flex gap-6 lg:mt-5 overflow-x-auto border-b border-white/[0.08] px-5 lg:px-8">
+          <div role="tablist" aria-label="Item type" className="store-scroll mt-1 flex gap-6 lg:mt-5 overflow-x-auto border-b border-white/[0.08] px-5 lg:px-8">
             {STORE_KINDS.map((k) => (
               <button
                 key={k.id}
@@ -185,7 +185,7 @@ function Stage({ worn }: { worn: Record<StoreKind, string> }) {
 function Shelf({ kind, selected, owned, onPick }: { kind: StoreKind; selected: string; owned: string[]; onPick: (id: string) => void }) {
   const scene = kind === 'scene';
   return (
-    <ul className="flex gap-3 overflow-x-auto px-5 pb-1 lg:grid lg:grid-cols-2 lg:overflow-visible lg:px-0 xl:gap-4">
+    <ul className="store-scroll flex gap-3 overflow-x-auto px-5 pb-1 lg:grid lg:grid-cols-2 lg:overflow-visible lg:px-0 xl:gap-4">
       {STORE_ITEMS.filter((i) => i.kind === kind).map((i) => {
         const on = i.id === selected;
         return (

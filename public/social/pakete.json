@@ -1,0 +1,11 @@
+{
+ "version": 1,
+ "project": "qryptix",
+ "packages": [
+  {
+   "id": "start-2027",
+   "title": "Startpaket für Spieler",
+   "url": "https://qryptix-assets.vercel.app/social/start/paket.json"
+  }
+ ]
+}

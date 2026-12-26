@@ -1,0 +1,282 @@
+{
+ "version": 1,
+ "project": "qryptix",
+ "id": "start-2027",
+ "title": "Startpaket für Spieler",
+ "language": "en",
+ "timezone": "Europe/Berlin",
+ "profile": {
+  "mode": "replace",
+  "domain": "https://qryptix-assets.vercel.app",
+  "category": "Gaming",
+  "stage": "launch_ready",
+  "priority": 1,
+  "channels": [
+   "Instagram",
+   "TikTok",
+   "X"
+  ],
+  "brand_voice": "English, calm, honest and playful. Short sentences. Show items and arenas, ask one question. No hype and no countdowns.",
+  "focus": "Players of idle and sci-fi games: the demo item store for Galactic Idle Saga and the free waitlist. No token sale, no prices, no value or return claims.",
+  "checklist": [
+   {
+    "label": "Demo-Shop veröffentlichen",
+    "done": true
+   },
+   {
+    "label": "Instagram-, TikTok- und X-Konto für Qryptix anlegen",
+    "done": false
+   },
+   {
+    "label": "Link in Bio auf /store setzen",
+    "done": false
+   },
+   {
+    "label": "Brevo-Warteliste verbinden und testen",
+    "done": false
+   },
+   {
+    "label": "qryptix.io auf die neue Seite umstellen",
+    "done": false
+   },
+   {
+    "label": "Anwalt: Rechtsform, Whitepaper und Werbung klären",
+    "done": false
+   },
+   {
+    "label": "Konten in Postiz verbinden und in AION zuordnen",
+    "done": false
+   }
+  ]
+ },
+ "posts": [
+  {
+   "id": "reel-arenas",
+   "topic": "Same hero, new arena",
+   "day": 0,
+   "time": "18:00",
+   "ai": true,
+   "media": [
+    {
+     "url": "https://qryptix-assets.vercel.app/social/start/reel-arenas.mp4",
+     "type": "video",
+     "alt": "One hero shown in four different arenas"
+    }
+   ],
+   "copy": {
+    "Instagram": "Same hero, four arenas. Which one would you fight in?\n\nWe built a small demo store for our sci-fi idle RPG Galactic Idle Saga, so you can try items on before you choose them. Link in bio.\n\nThis is a demo. Nothing is for sale. Artwork made with AI.\n\n#indiegame #idlegame #scifi",
+    "TikTok": "Same hero, four arenas. Which one is yours? Try the demo store, link in bio.\n\nThis is a demo. Nothing is for sale.\n\n#indiegame #idlegame #scifi",
+    "X": "Same hero, four arenas. We built a demo store where you can try items on before you choose them.\n\nThis is a demo. Nothing is for sale.\nhttps://qryptix-assets.vercel.app/store"
+   },
+   "cover": "https://qryptix-assets.vercel.app/social/start/reel-arenas-cover.jpg"
+  },
+  {
+   "id": "looks",
+   "topic": "Four heroes, four moods",
+   "day": 2,
+   "time": "18:00",
+   "ai": true,
+   "media": [
+    {
+     "url": "https://qryptix-assets.vercel.app/social/start/looks-1.jpg",
+     "type": "image",
+     "alt": "Starweaver, a hero with a ring of light"
+    },
+    {
+     "url": "https://qryptix-assets.vercel.app/social/start/looks-2.jpg",
+     "type": "image",
+     "alt": "Tidecaller, a hero surrounded by a wave"
+    },
+    {
+     "url": "https://qryptix-assets.vercel.app/social/start/looks-3.jpg",
+     "type": "image",
+     "alt": "Duneblade, a hero with two curved blades"
+    },
+    {
+     "url": "https://qryptix-assets.vercel.app/social/start/looks-4.jpg",
+     "type": "image",
+     "alt": "Sandkeeper, a hero in golden robes"
+    },
+    {
+     "url": "https://qryptix-assets.vercel.app/social/start/looks-5.jpg",
+     "type": "image",
+     "alt": "Starweaver on a floating platform"
+    }
+   ],
+   "copy": {
+    "Instagram": "Starweaver, Tidecaller, Duneblade, Sandkeeper.\n\nEach look changes how your hero appears in the arena. Swipe through and tell us which one you would wear.\n\nThis is a demo. Nothing is for sale. Artwork made with AI.\n\n#indiegame #idlegame #scifi",
+    "TikTok": "Four hero looks from Galactic Idle Saga. Which one would you wear?\n\nThis is a demo. Nothing is for sale.\n\n#indiegame #idlegame #scifi",
+    "X": "Four hero looks for Galactic Idle Saga. Which one would you wear?\n\nThis is a demo. Nothing is for sale.\nhttps://qryptix-assets.vercel.app/store"
+   }
+  },
+  {
+   "id": "arena-vote",
+   "topic": "Where would you fight?",
+   "day": 4,
+   "time": "18:00",
+   "ai": true,
+   "media": [
+    {
+     "url": "https://qryptix-assets.vercel.app/social/start/arena-1.jpg",
+     "type": "image",
+     "alt": "Four arenas labelled A to D: Starfall, Sunken Court, Obsidian Dunes and Void Gate"
+    }
+   ],
+   "copy": {
+    "Instagram": "A, B, C or D?\n\nA: meteor shower\nB: drowned temple\nC: black glass in the desert\nD: a collapsing star\n\nWrite your letter in the comments.\n\nThis is a demo. Nothing is for sale. Artwork made with AI.\n\n#indiegame #idlegame #scifi",
+    "TikTok": "A, B, C or D? Write your arena in the comments.\n\nThis is a demo. Nothing is for sale.\n\n#indiegame #idlegame #scifi",
+    "X": "A: meteor shower. B: drowned temple. C: black glass in the desert. D: a collapsing star. Where would you fight?\n\nThis is a demo. Nothing is for sale.\nhttps://qryptix-assets.vercel.app/store"
+   }
+  },
+  {
+   "id": "reel-build",
+   "topic": "Build your set",
+   "day": 6,
+   "time": "18:00",
+   "ai": true,
+   "media": [
+    {
+     "url": "https://qryptix-assets.vercel.app/social/start/reel-build.mp4",
+     "type": "video",
+     "alt": "A set is built step by step: arena, hero look, companion and emblem"
+    }
+   ],
+   "copy": {
+    "Instagram": "Arena, hero look, companion, emblem. In the demo store you see the whole set together before you decide.\n\nBuild yours and show us a screenshot. Link in bio.\n\nThis is a demo. Nothing is for sale. Artwork made with AI.\n\n#indiegame #idlegame #scifi",
+    "TikTok": "Arena, look, companion, emblem. Build your own set in the demo store, link in bio.\n\nThis is a demo. Nothing is for sale.\n\n#indiegame #idlegame #scifi",
+    "X": "Arena, look, companion, emblem. Build your own set and show us a screenshot.\n\nThis is a demo. Nothing is for sale.\nhttps://qryptix-assets.vercel.app/store"
+   },
+   "cover": "https://qryptix-assets.vercel.app/social/start/reel-build-cover.jpg"
+  },
+  {
+   "id": "fair-play",
+   "topic": "Looks change, strength does not",
+   "day": 8,
+   "time": "18:00",
+   "ai": true,
+   "media": [
+    {
+     "url": "https://qryptix-assets.vercel.app/social/start/fair-1.jpg",
+     "type": "image",
+     "alt": "Duneblade next to the text: Looks change. Strength does not."
+    }
+   ],
+   "copy": {
+    "Instagram": "We want items that change how your team looks and never how strong it is. No combat power for sale.\n\nWhich game got this right, in your view? And which one got it badly wrong?\n\nThis is a demo. Nothing is for sale. Artwork made with AI.\n\n#indiegame #idlegame #scifi",
+    "TikTok": "No combat power for sale. That is our rule for the store. Which game got this right?\n\nThis is a demo. Nothing is for sale.\n\n#indiegame #idlegame #scifi",
+    "X": "Looks change. Strength does not. No combat power for sale is the rule for our item store. Which game got this right?\n\nThis is a demo. Nothing is for sale.\nhttps://qryptix-assets.vercel.app/store"
+   }
+  },
+  {
+   "id": "companions",
+   "topic": "Who walks beside you?",
+   "day": 10,
+   "time": "18:00",
+   "ai": true,
+   "media": [
+    {
+     "url": "https://qryptix-assets.vercel.app/social/start/pets-1.jpg",
+     "type": "image",
+     "alt": "Three companions: Brass Sphinx, Reefclaw and Copperhorn"
+    }
+   ],
+   "copy": {
+    "Instagram": "A brass sphinx, a crab with a coral garden or a very patient beetle?\n\n1, 2 or 3?\n\nThis is a demo. Nothing is for sale. Artwork made with AI.\n\n#indiegame #idlegame #scifi",
+    "TikTok": "Sphinx, crab or beetle? 1, 2 or 3?\n\nThis is a demo. Nothing is for sale.\n\n#indiegame #idlegame #scifi",
+    "X": "A brass sphinx, a crab with a coral garden or a very patient beetle? 1, 2 or 3?\n\nThis is a demo. Nothing is for sale.\nhttps://qryptix-assets.vercel.app/store"
+   }
+  },
+  {
+   "id": "reel-looks",
+   "topic": "Which one is you?",
+   "day": 12,
+   "time": "18:00",
+   "ai": true,
+   "media": [
+    {
+     "url": "https://qryptix-assets.vercel.app/social/start/reel-looks.mp4",
+     "type": "video",
+     "alt": "Four hero looks one after the other"
+    }
+   ],
+   "copy": {
+    "Instagram": "Four looks in ten seconds. Pick your number.\n\nYou can try all of them on in the demo store. Link in bio.\n\nThis is a demo. Nothing is for sale. Artwork made with AI.\n\n#indiegame #idlegame #scifi",
+    "TikTok": "Pick your number. Try them on in the demo store, link in bio.\n\nThis is a demo. Nothing is for sale.\n\n#indiegame #idlegame #scifi",
+    "X": "Four looks in ten seconds. Which number are you?\n\nThis is a demo. Nothing is for sale.\nhttps://qryptix-assets.vercel.app/store"
+   },
+   "cover": "https://qryptix-assets.vercel.app/social/start/reel-looks-cover.jpg"
+  },
+  {
+   "id": "how-it-works",
+   "topic": "How the item store should work",
+   "day": 14,
+   "time": "18:00",
+   "ai": true,
+   "media": [
+    {
+     "url": "https://qryptix-assets.vercel.app/social/start/steps-1.jpg",
+     "type": "image",
+     "alt": "Sandkeeper in the desert"
+    },
+    {
+     "url": "https://qryptix-assets.vercel.app/social/start/steps-2.jpg",
+     "type": "image",
+     "alt": "Three planned steps: link a wallet, choose an item, receive it in the game"
+    },
+    {
+     "url": "https://qryptix-assets.vercel.app/social/start/steps-3.jpg",
+     "type": "image",
+     "alt": "Current status: the demo can be tried, the game is in development, the real store does not exist yet"
+    }
+   ],
+   "copy": {
+    "Instagram": "The plan: you link a wallet on the Qryptix website, choose an item and find it in your game account.\n\nThat is the plan, not the current state. The last slide shows where we really are today.\n\nThis is a demo. Nothing is for sale. Artwork made with AI.\n\n#indiegame #idlegame #scifi",
+    "TikTok": "How our item store should work one day, and where it really stands today.\n\nThis is a demo. Nothing is for sale.\n\n#indiegame #idlegame #scifi",
+    "X": "How our item store should work one day, and where it really stands today: the demo is live, the real store does not exist yet.\n\nThis is a demo. Nothing is for sale.\nhttps://qryptix-assets.vercel.app/store"
+   }
+  },
+  {
+   "id": "emblems",
+   "topic": "A small planet for your profile",
+   "day": 17,
+   "time": "18:00",
+   "ai": true,
+   "media": [
+    {
+     "url": "https://qryptix-assets.vercel.app/social/start/emblem-1.jpg",
+     "type": "image",
+     "alt": "Four emblems: Aurora World, Amethyst Archive, Gilded Moon and Worldtree"
+    }
+   ],
+   "copy": {
+    "Instagram": "Frozen seas, a planet full of books, a golden moon or one tree that covers a whole world.\n\nWhich planet would you put on your profile?\n\nThis is a demo. Nothing is for sale. Artwork made with AI.\n\n#indiegame #idlegame #scifi",
+    "TikTok": "Which planet would you put on your profile?\n\nThis is a demo. Nothing is for sale.\n\n#indiegame #idlegame #scifi",
+    "X": "Frozen seas, a planet full of books, a golden moon or one tree that covers a whole world. Which one is yours?\n\nThis is a demo. Nothing is for sale.\nhttps://qryptix-assets.vercel.app/store"
+   }
+  },
+  {
+   "id": "waitlist",
+   "topic": "What you get on the waitlist",
+   "day": 20,
+   "time": "18:00",
+   "ai": true,
+   "media": [
+    {
+     "url": "https://qryptix-assets.vercel.app/social/start/list-1.jpg",
+     "type": "image",
+     "alt": "Waitlist: email updates, no payment and no wallet"
+    },
+    {
+     "url": "https://qryptix-assets.vercel.app/social/start/list-2.jpg",
+     "type": "image",
+     "alt": "Not included: tokens, a reserved price or place, or a promise of rising value"
+    }
+   ],
+   "copy": {
+    "Instagram": "If you want to follow Qryptix, you can join the waitlist. You get email updates when something real is ready.\n\nYou do not get tokens, a reserved price or a promise that anything goes up in value. Link in bio.\n\nThis is a demo. Nothing is for sale. Artwork made with AI.\n\n#indiegame #idlegame #scifi",
+    "TikTok": "What you get on our waitlist: email updates. What you do not get: tokens or promises. Link in bio.\n\nThis is a demo. Nothing is for sale.\n\n#indiegame #idlegame #scifi",
+    "X": "Our waitlist gets you email updates. It does not get you tokens, a reserved price or a promise that anything goes up in value.\n\nThis is a demo. Nothing is for sale.\nhttps://qryptix-assets.vercel.app/store"
+   }
+  }
+ ]
+}
