@@ -1,10 +1,11 @@
 'use client';
 
 import { useState } from 'react';
-import { useAccount, useChainId, usePublicClient, useSwitchChain, useWriteContract } from 'wagmi';
+import { useAccount, useChainId, usePublicClient, useSignMessage, useSwitchChain, useWriteContract } from 'wagmi';
 import { parseUnits } from 'viem';
 import { PHASES, PRESALE, PURCHASE_ACKS, SITE } from '@/lib/config';
 import { ACTIVE_USDC, TREASURY, ACTIVE_CHAIN_ID, ACTIVE_CHAIN_LABEL, PURCHASE_READY } from '@/lib/chains';
+import { purchaseClaimMessage } from '@/lib/purchase-message';
 import { ERC20_ABI } from '@/lib/wagmi';
 import { ConnectButton } from './ConnectButton';
 import { Icon } from './Icon';
@@ -22,6 +23,7 @@ export function BuyFlow() {
   const chainId = useChainId();
   const { switchChain, isPending: switching } = useSwitchChain();
   const { writeContractAsync } = useWriteContract();
+  const { signMessageAsync } = useSignMessage();
   const publicClient = usePublicClient({ chainId: ACTIVE_CHAIN_ID });
 
   const [usd, setUsd] = useState('500');
@@ -51,6 +53,7 @@ export function BuyFlow() {
       return;
     }
     setStep('processing');
+    let submitted = txHash;
     try {
       if (!txHash) {
         const check = await fetch('/api/purchase', { cache: 'no-store' });
@@ -67,6 +70,7 @@ export function BuyFlow() {
         args: [TREASURY.address!, units],
         chainId: ACTIVE_CHAIN_ID,
       });
+      submitted = hash;
       setTxHash(hash);
 
       // Wait for inclusion before asking the server to verify the receipt.
@@ -74,11 +78,16 @@ export function BuyFlow() {
       const receipt = await publicClient.waitForTransactionReceipt({ hash });
       if (receipt.status !== 'success') throw new Error('The transfer failed on-chain. Check the transaction in the explorer.');
 
+      // Prove that the paying wallet belongs to this email (no funds move).
+      const signature = await signMessageAsync({
+        message: purchaseClaimMessage({ txHash: hash, wallet: address, email, chainId: ACTIVE_CHAIN_ID }),
+      });
+
       // Server verifies the tx on-chain and records it (source of truth).
       const res = await fetch('/api/purchase', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ tx_hash: hash, wallet_address: address, email, phase: activePhase.id }),
+        body: JSON.stringify({ tx_hash: hash, wallet_address: address, email, signature }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -89,7 +98,7 @@ export function BuyFlow() {
       setResult({ amount_usd: data.amount_usd, qtx_amount: data.qtx_amount });
       setStep('done');
     } catch (e: any) {
-      setErr(`${e?.shortMessage ?? e?.message ?? 'Transaction was rejected or failed.'}${txHash ? ' Your transfer may have succeeded. Retry verification; do not send another payment.' : ''}`);
+      setErr(`${e?.shortMessage ?? e?.message ?? 'Transaction was rejected or failed.'}${submitted ? ' Your transfer may have succeeded. Retry verification; do not send another payment.' : ''}`);
       setStep('review');
     }
   };
@@ -157,7 +166,7 @@ export function BuyFlow() {
           Confirming…
         </h3>
         <p className="text-sm text-ash">
-          Approve the USDC transfer in your wallet, then we verify it on-chain. Don’t close this window.
+          Approve the USDC transfer in your wallet, then sign the message that links it to your email. Don’t close this window.
         </p>
       </div>
     );

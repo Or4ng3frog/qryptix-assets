@@ -1,4 +1,4 @@
-const webpack = require('webpack');
+
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -6,7 +6,7 @@ const nextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
   },
-  webpack: (config) => {
+  webpack: (config, { webpack }) => {
     config.externals.push('pino-pretty', 'lokijs', 'encoding');
     // wagmi's connectors barrel references optional connectors we don't use
     // (porto, tempo/accounts, metaMask SDK). Stub them so the build succeeds.

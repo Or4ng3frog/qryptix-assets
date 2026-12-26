@@ -4,9 +4,9 @@ import { Icon } from '../Icon';
 
 const TRUST = [
   { icon: 'boxes', t1: 'Base Network', t2: 'Ethereum L2' },
-  { icon: 'shield', t1: 'Fixed Supply', t2: '1B QTX, on-chain' },
+  { icon: 'shield', t1: 'Fixed Supply', t2: '1B QTX, planned' },
   { icon: 'lock', t1: 'Vesting', t2: 'Transparent schedule' },
-  { icon: 'check', t1: 'Refund Policy', t2: 'Clear & published' },
+  { icon: 'check', t1: 'Refund Policy', t2: 'Draft, in review' },
   { icon: 'linkedin', t1: 'Founder Doxxed', t2: 'Public on LinkedIn' },
   { icon: 'doc', t1: 'Transparent PreSale', t2: 'Honest disclosure' },
 ];

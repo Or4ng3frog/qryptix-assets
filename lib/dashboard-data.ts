@@ -28,7 +28,7 @@ export async function getDashboardData(): Promise<DashboardData | null> {
     };
   }
 
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return null;
 
